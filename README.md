@@ -4,6 +4,8 @@
 
 Make Quran videos in the browser — nothing is uploaded anywhere.
 
+[![Zad video maker with verse selection and a vertical Quran video preview](docs/screenshots/video-maker.jpg)](https://solimananas.github.io/Zad/)
+
 - **Shorts / Reels** (default): 9:16, 1:1 or 16:9 clips of up to 20 ayat over a gradient, picture, video or
   slideshow, with the recitation of your chosen reciter. For statuses, stories and reels.
 - **Long video** («فيديو طويل»): 1920×1080 (16:9) TV-style videos of any range, up to a whole surah, on
