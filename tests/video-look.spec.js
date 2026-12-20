@@ -47,8 +47,12 @@ const lum = ([r, g, b]) => (r + g + b) / 3;
 
 test('no dark tint: the bottom of the picture is the picture', async ({ page }) => {
   await open(page);
-  const f = await frame(page, null);
-  expect(Math.abs(lum(f.bottom) - f.rawBottom)).toBeLessThan(4);
+  // The selected background decodes asynchronously. Keep the same pixel
+  // comparison, but let it wait for the actual picture rather than the fallback.
+  await expect.poll(async () => {
+    const f = await frame(page, null);
+    return Math.abs(lum(f.bottom) - f.rawBottom);
+  }).toBeLessThan(4);
 });
 
 test('«ألوان الفيديو»: a look from thumbnails of this background, adjustments on top, the text untouched; remembered, undoable, from a script', async ({ page }) => {

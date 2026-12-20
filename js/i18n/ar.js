@@ -961,7 +961,7 @@ export default {
   // Video maker
   'badge_new': "جديد",
   'card_video_maker': "صانع الفيديو",
-  'vm_meta_title': "صانع فيديو الآيات — زاد المسلم",
+  'vm_meta_title': "صانع فيديو الآيات — زاد",
   'vm_title': "صانع فيديو الآيات",
   'vm_theme': "الوضع الليلي",
   'vm_surah': "السورة",
@@ -987,7 +987,7 @@ export default {
   'vm_step_ayat': "الآيات",
   'vm_step_style': "التنسيق",
   'vm_motion_desc': "تقريب وتحريك عشوائي للخلفية في كل فيديو",
-  'vm_share_text': "صُنع بتطبيق زاد المسلم",
+  'vm_share_text': "صُنع بصانع فيديو الآيات — زاد",
   'vm_text_panel': "لوحة شفافة خلف الآيات",
   'vm_text_fx': "تأثير النص",
   'vm_fx_strokeglow': "حدّ + توهج",

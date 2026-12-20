@@ -16,11 +16,14 @@
   // ---- 1. service worker ----------------------------------------------------
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     var register = function () {
-      navigator.serviceWorker.getRegistration().then(function (reg) {
-        if (reg) return; // already registered by this or an earlier page
-        // sw.js sits at the app root: next to index.html, one level above pages/.
-        var swUrl = /\/pages\/[^/]*$/.test(location.pathname) ? '../sw.js' : './sw.js';
-        return navigator.serviceWorker.register(swUrl);
+      var path = /\/pages\/[^/]*$/.test(location.pathname) ? '../' : './';
+      var scope = new URL(path, location.href);
+      var script = new URL('sw.js', scope);
+      navigator.serviceWorker.getRegistration(scope.href).then(function (reg) {
+        // A parent site's worker is not the worker for this app.
+        if (reg && reg.scope === scope.href &&
+            [reg.active, reg.waiting, reg.installing].some(function (w) { return w && w.scriptURL === script.href; })) return;
+        return navigator.serviceWorker.register(script.href, { scope: scope.href });
       }).catch(function () {});
     };
     if (document.readyState === 'complete') register();

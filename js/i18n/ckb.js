@@ -961,7 +961,7 @@ export default {
   // Video maker
   'badge_new': "نوێ",
   'card_video_maker': "دروستکەری ڤیدیۆ",
-  'vm_meta_title': "دروستکەری ڤیدیۆی ئایەت — زاد المسلم",
+  'vm_meta_title': "دروستکەری ڤیدیۆی ئایەت — زاد",
   'vm_title': "دروستکەری ڤیدیۆی ئایەت",
   'vm_theme': "دۆخی تاریک",
   'vm_surah': "سورەت",
@@ -987,7 +987,7 @@ export default {
   'vm_step_ayat': "ئایەتەکان",
   'vm_step_style': "شێواز",
   'vm_motion_desc': "نزیککردنەوە و جووڵاندنی هەڕەمەکی لە هەر ڤیدیۆیەک",
-  'vm_share_text': "بە ئەپی زاد المسلم دروستکراوە",
+  'vm_share_text': "بە ئەپی زاد دروستکراوە",
   'vm_text_panel': "پانێڵی نیمچە ڕوون لە پشت ئایەتەکان",
   'vm_text_fx': "کاریگەری دەق",
   'vm_fx_strokeglow': "هێڵی دەرەوە + درەوشانەوە",

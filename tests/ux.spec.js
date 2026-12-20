@@ -161,6 +161,9 @@ test('mini preview while editing, and the text controls say what they are set to
     let s = 0; for (let i = 0; i < d.length; i += 4) s += d[i] + d[i + 1] + d[i + 2];
     return s / (d.length / 4);
   })).toBeGreaterThan(20);
+  // Minimize the floating overlay before editing controls underneath it.
+  await page.locator('#vmMiniClose').click();
+  await expect(page.locator('#vmMini')).toHaveClass(/\bmin\b/);
   // text size shows its value; reset brings the style back
   await sec(page, 'text');
   await expect(page.locator('#vmFontVal')).toHaveText('١٠٠٪');
@@ -183,8 +186,9 @@ test('mini preview while editing, and the text controls say what they are set to
   // colours are named, not hex codes
   await sec(page, 'text');
   await expect(page.locator('#vmColors [data-color="#e6c068"]')).toHaveAttribute('aria-label', 'ذهبي');
-  // back to the preview
-  await page.locator('#vmMini').click();
+  // Reopen the mini preview and use its actual return-to-preview button.
+  await page.locator('#vmMiniOpen').click();
+  await page.locator('#vmMiniView').click();
   await expect(page.locator('#vmMini')).toBeHidden({ timeout: 5000 });
   await expect.poll(() => page.evaluate(() => { const r = document.getElementById('vmStage').getBoundingClientRect(); return r.top >= -1 && r.top < innerHeight; })).toBe(true);
   // one range count rule for Arabic: 1, 2, 3–10, 11+

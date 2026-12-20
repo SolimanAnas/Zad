@@ -933,7 +933,7 @@ export default {
   // Video maker
   'badge_new': "نیا",
   'card_video_maker': "ویڈیو میکر",
-  'vm_meta_title': "آیات ویڈیو میکر — زاد المسلم",
+  'vm_meta_title': "آیات ویڈیو میکر — زاد",
   'vm_title': "آیات ویڈیو میکر",
   'vm_theme': "ڈارک موڈ",
   'vm_surah': "سورت",
@@ -959,7 +959,7 @@ export default {
   'vm_step_ayat': "آیات",
   'vm_step_style': "انداز",
   'vm_motion_desc': "ہر ویڈیو میں بے ترتیب زوم اور پین",
-  'vm_share_text': "زاد المسلم ایپ سے بنایا گیا",
+  'vm_share_text': "زاد ایپ سے بنایا گیا",
   'vm_text_panel': "آیات کے پیچھے نیم شفاف پینل",
   'vm_text_fx': "متن کا اثر",
   'vm_fx_strokeglow': "حد + چمک",

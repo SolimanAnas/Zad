@@ -224,4 +224,5 @@ test('a video of your own words is made (no audio)', async ({ page }) => {
   const size = await page.evaluate(async () => (await (await fetch(document.getElementById('vmVideo').src)).blob()).size);
   expect(size).toBeGreaterThan(10000);
   expect(await page.locator('#vmDownload').getAttribute('download')).toMatch(/^khatira-\d{8}-\d{4}\./);
+  await expect(page.locator('#vmShareNote')).toHaveText('https://solimananas.github.io/Zad/pages/video-maker.html');
 });
