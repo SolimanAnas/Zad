@@ -19,6 +19,10 @@ Both tabs: stroke + glow / glow / shadow / none text effect with a choice of glo
 colour and size, the user's own pictures and videos as backgrounds (kept on the device), the Quran text in the
 King Fahd Complex Hafs script, 42 reciters (everyayah.com), five interface languages (ar, en, tr, ur, ckb).
 
+## Google Play preparation
+
+See the [Arabic and English listing draft](docs/play/store-listing.md) and [release checklist](docs/play/release-checklist.md) for the standalone Zad app. This is separate from the Tasbee7 listing.
+
 ## Run it
 
 It is a static site — no build step.

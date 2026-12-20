@@ -933,7 +933,7 @@ export default {
   // Video maker
   'badge_new': "Yeni",
   'card_video_maker': "Video Oluşturucu",
-  'vm_meta_title': "Ayet Video Oluşturucu — Zad Al-Muslim",
+  'vm_meta_title': "Ayet Video Oluşturucu — Zad",
   'vm_title': "Ayet Video Oluşturucu",
   'vm_theme': "Karanlık mod",
   'vm_surah': "Sure",
@@ -959,7 +959,7 @@ export default {
   'vm_step_ayat': "Ayetler",
   'vm_step_style': "Stil",
   'vm_motion_desc': "Her videoda rastgele yakınlaştırma ve kaydırma",
-  'vm_share_text': "Zad Al-Muslim uygulamasıyla yapıldı",
+  'vm_share_text': "Zad uygulamasıyla yapıldı",
   'vm_text_panel': "Ayetlerin arkasında yarı saydam panel",
   'vm_text_fx': "Metin efekti",
   'vm_fx_strokeglow': "Kontur + parlama",

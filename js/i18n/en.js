@@ -961,7 +961,7 @@ export default {
   // Video maker
   'badge_new': "New",
   'card_video_maker': "Video Maker",
-  'vm_meta_title': "Ayah Video Maker — Zad Al-Muslim",
+  'vm_meta_title': "Ayah Video Maker — Zad",
   'vm_title': "Ayah Video Maker",
   'vm_theme': "Dark mode",
   'vm_surah': "Surah",
@@ -987,7 +987,7 @@ export default {
   'vm_step_ayat': "Ayat",
   'vm_step_style': "Style",
   'vm_motion_desc': "Random zoom & pan on every video",
-  'vm_share_text': "Made with Zad Al-Muslim App",
+  'vm_share_text': "Made with Zad Video Maker",
   'vm_text_panel': "Translucent panel behind ayat",
   'vm_text_fx': "Text effect",
   'vm_fx_strokeglow': "Stroke + glow",

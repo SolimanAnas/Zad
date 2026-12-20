@@ -173,21 +173,21 @@
 .st-until input[hidden] { display:none; }
 </style>  <!-- pinch-zoom on, double-tap zoom off -->
 <meta name="theme-color" content="#F8FAFC">
-<title>صانع فيديو الآيات — زاد المسلم | Quran Ayah Video Maker</title>
+<title>صانع فيديو الآيات — زاد | Quran Ayah Video Maker</title>
 <meta name="i18n-title" content="vm_meta_title">
 <link rel="manifest" href="../manifest.json">
 <link rel="stylesheet" href="../css/svg-theme.css">
 <meta name="description" content="اصنع فيديو قصير لآيات القرآن الكريم بصوت قارئك المفضل وخلفية جميلة — جاهز للحالة وإنستغرام وتيك توك. Create short Quran ayah videos with recitation and beautiful backgrounds for status and social media.">
 <meta name="author" content="Anas Soliman">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://solimananas.github.io/Tasbee7/pages/video-maker.html">
+<link rel="canonical" href="https://solimananas.github.io/Zad/pages/video-maker.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="صانع فيديو الآيات — زاد المسلم">
+<meta property="og:title" content="صانع فيديو الآيات — زاد">
 <meta property="og:description" content="اصنع فيديو قصير لآيات القرآن بصوت قارئك المفضل وخلفية جميلة للحالة ووسائل التواصل.">
-<meta property="og:url" content="https://solimananas.github.io/Tasbee7/pages/video-maker.html">
-<meta property="og:image" content="https://solimananas.github.io/Tasbee7/og-image.png">
+<meta property="og:url" content="https://solimananas.github.io/Zad/pages/video-maker.html">
+<meta property="og:image" content="https://solimananas.github.io/Zad/docs/screenshots/video-maker.jpg">
 <meta property="og:locale" content="ar_AR">
-<meta property="og:site_name" content="زاد المسلم">
+<meta property="og:site_name" content="زاد">
 <link rel="icon" type="image/png" sizes="48x48" href="../icons/favicon-48.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="stylesheet" href="../css/fonts.css">
@@ -1670,6 +1670,7 @@ body.vm-pseudo-fs .mini-prev { display:none; }
         </span>
         <input type="checkbox" class="switch" id="vmMiniToggle">
       </label>
+    <a id="vmPrivacy" class="settings-row" href="../privacy.html"><span class="settings-title" data-i18n="setting_privacy">سياسة الخصوصية / Privacy policy</span></a>
   </div>
 </div>
 <div class="bottom-sheet" id="vmReciterSheet" role="dialog" aria-modal="true" aria-labelledby="vmReciterSheetTitle">
@@ -1734,12 +1735,10 @@ body.vm-pseudo-fs .mini-prev { display:none; }
 <script>
 function openLanguage() { if (window.I18n) I18n.openLangSheet(); }
 
-// The service worker serves pages stale-while-revalidate but scripts cache-first,
-// so right after an update this page can run with an older video-maker.js (e.g.
-// the "multiple pictures" switch shows but does nothing). Drop the stale copy from
-// every cache and reload once. Keep NEED in step with BUILD in js/video-maker.js.
+// If an old script survives an update, retry once after clearing only Zad’s
+// cached copy. Keep NEED in step with BUILD in js/video-maker.js.
 (function () {
-  var NEED = 18;
+  var NEED = 19;
   try {
     if (window.VM && VM.build >= NEED) { sessionStorage.removeItem('vmHealed'); return; }
     if (sessionStorage.getItem('vmHealed') || !window.caches) return;   // at most once per tab
@@ -1747,7 +1746,7 @@ function openLanguage() { if (window.I18n) I18n.openLangSheet(); }
   } catch (e) { return; }
   var url = new URL('../js/video-maker.js', location.href).href;
   caches.keys().then(function (keys) {
-    return Promise.all(keys.map(function (k) {
+    return Promise.all(keys.filter(function (k) { return /^zad-video-maker-shell-v\d+$/.test(k); }).map(function (k) {
       return caches.open(k).then(function (c) { return c.delete(url, { ignoreSearch: true }); });
     }));
   }).then(function () { location.reload(); }, function () { location.reload(); });

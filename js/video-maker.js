@@ -14,12 +14,11 @@
   const TAIL = 1.0;   // hold after the last ayah ends (s)
   const AUDIO_BASE = 'https://everyayah.com/data/';
   const BG_DIR = '../images/video-maker/';
-  const BRAND = 'Zad Al-Muslim App';
+  const BRAND = 'Zad Video Maker';
   const appIcon = new Image();
   appIcon.src = '../icons/icon-192.png';
   const STORE_KEY = 'vm_settings';
-  const PAGE_URL = 'https://solimananas.github.io/Tasbee7/pages/video-maker.html';
-  const PLAY_URL = 'https://play.google.com/store/apps/details?id=io.github.solimananas.twa';
+  const PAGE_URL = 'https://solimananas.github.io/Zad/pages/video-maker.html';
   const ZOOM = 0.12;      // how far zoom in/out travels over the clip
   const PAN_ZOOM = 1.1;   // pans run slightly zoomed so there is always room to move
   const PAN_MAX = 0.18;   // cap pan travel to this share of the frame size
@@ -148,7 +147,7 @@
       vm_err_unsupported: 'متصفحك لا يدعم إنشاء الفيديو — جرّب Chrome أو Safari الحديث',
       vm_webm_note: 'حُفظ بصيغة WebM — بعض التطبيقات قد تتطلب MP4',
       takrar_style_murattal: 'مرتل', takrar_style_mujawwad: 'مجوّد',
-      vm_share_text: 'صُنع بتطبيق زاد المسلم', vm_share_page: 'اصنع فيديو مثله',
+      vm_share_text: 'صُنع بصانع فيديو الآيات — زاد', vm_share_page: 'اصنع فيديو مثله',
       takrar_no_results: 'لا نتائج', takrar_style_all: 'الكل', vm_max_bgs: "الحد الأقصى {n} صور ومقاطع",
       vm_cat_famous: 'آيات مشهورة', vm_cat_surahs: 'سور قصيرة', vm_cat_duas: 'أدعية قرآنية', vm_cat_comfort: 'طمأنينة وتذكير',
       vm_bg_add: 'أضف صورة أو فيديو من جهازك', vm_bg_add_short: 'إضافة', vm_bg_delete: 'حذف', vm_bg_adding: 'جارٍ إضافة الخلفية...',
@@ -272,7 +271,7 @@
       vm_err_unsupported: "Your browser can't record video — try a recent Chrome or Safari",
       vm_webm_note: 'Saved as WebM — some apps may require MP4',
       takrar_style_murattal: 'Murattal', takrar_style_mujawwad: 'Mujawwad',
-      vm_share_text: 'Made with Zad Al-Muslim App', vm_share_page: 'Make your own',
+      vm_share_text: 'Made with Zad Video Maker', vm_share_page: 'Make your own',
       takrar_no_results: 'No results', takrar_style_all: 'All', vm_max_bgs: "Up to {n} pictures and videos",
       vm_cat_famous: 'Famous ayat', vm_cat_surahs: 'Short surahs', vm_cat_duas: 'Quranic duas', vm_cat_comfort: 'Comfort & reminders',
       vm_bg_add: 'Add a picture or video from your device', vm_bg_add_short: 'Add', vm_bg_delete: 'Delete', vm_bg_adding: 'Adding the background…',
@@ -1706,7 +1705,7 @@
       const url = new URL('../data/translations/' + id + '.json', location.href).href;
       transFiles[id] = (async () => {
         let res = null;
-        try { if (window.caches) res = await caches.match(url); } catch (e) { /* no cache */ }
+        try { if (window.caches) res = await (await caches.open(TRANS_CACHE)).match(url); } catch (e) { /* no cache */ }
         if (!res) {
           res = await fetch(url);
           if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -3233,14 +3232,14 @@
     // Shared alongside the clip (WhatsApp/Telegram use it as the caption).
     const text = (arabicNames() ? 'سورة ' + surahPlain(s) : 'Surah ' + surahLatin(s)) + ' (' + state.from +
       (state.to !== state.from ? '–' + state.to : '') + ')\n\n' + tr('vm_share_text') +
-      '\nGoogle Play: ' + PLAY_URL + '\n' + tr('vm_share_page') + ': ' + PAGE_URL;
+      '\n' + tr('vm_share_page') + ': ' + PAGE_URL;
     const shareBtn = $('vmShare');
     const canShare = navigator.canShare && navigator.canShare({ files: [file], text });
     shareBtn.hidden = !canShare;
     shareBtn.onclick = () => {
       navigator.share({ files: [file], title: tr('vm_title'), text }).catch(() => { /* user dismissed */ });
     };
-    $('vmShareNote').textContent = PLAY_URL;
+    $('vmShareNote').textContent = PAGE_URL;
     openResult();
     setStatus(tr('vm_done'));
   }
@@ -4433,7 +4432,7 @@
 
   // Bump BUILD whenever pages/video-maker.html starts depending on new script
   // features; the page reloads once with a fresh copy if it gets an older one.
-  const BUILD = 18;   // 18: «ترجمة الآيات» (a translation under the ayat: English, Türkçe, اردو, کوردی, التفسير الميسر); 17: «ألوان الفيديو» (looks and adjustments for the background; the dark tint at the bottom gone), videos in the slideshow, the mini preview over the tab bar; 16: «عرض الآية» in Shorts (whole / line by line / word by word: exact from quran.com for 12 reciters, by the pauses otherwise), a text height slider, a mini preview that floats where it is dragged; 15: project in ⚙ Settings (new / open / save), a tap on the preview no longer plays (▶ does), sticker «apply to all», own stickers from the device, mini preview × shrinks to a button, header title between its buttons, sticker descriptions for the AI; 14: seek bar (the preview stands at a moment; play goes on from it), undo / redo, line spacing, sticker corners / × / «حتى», folding picker, mini preview setting; 13: UI/UX audit (contrast of filled and green text, 44 px targets, text from 12 px, layouts measured again when a face loads); 12: video scripts (js/video-script.js: upload, paste, template for an AI, export), sticker numbers to fill and stickers with a line, the sticker pack as a ZIP (js/zip-store.js), «آيات» (a recitation) under own words, the floating mini preview; 11: sticker timing and effects, the high-resolution sticker pack, text moved by holding and dragging; 10: character stickers (js/video-stickers.js), 9: «خاطرة» tab (js/khatira.js), 8: in-app recorder + audio effects, 7: own recording («تسجيلي») + editable reciter name, 6: long video tab (js/video-maker-long.js), 5: user's own backgrounds, 4: mushaf font + QPC Hafs text, 3: Quran search sheet (2: multi-picture slideshow)
+  const BUILD = 19;   // 19: standalone links and scoped offline cache; 18: «ترجمة الآيات» (a translation under the ayat: English, Türkçe, اردو, کوردی, التفسير الميسر); 17: «ألوان الفيديو» (looks and adjustments for the background; the dark tint at the bottom gone), videos in the slideshow, the mini preview over the tab bar; 16: «عرض الآية» in Shorts (whole / line by line / word by word: exact from quran.com for 12 reciters, by the pauses otherwise), a text height slider, a mini preview that floats where it is dragged; 15: project in ⚙ Settings (new / open / save), a tap on the preview no longer plays (▶ does), sticker «apply to all», own stickers from the device, mini preview × shrinks to a button, header title between its buttons, sticker descriptions for the AI; 14: seek bar (the preview stands at a moment; play goes on from it), undo / redo, line spacing, sticker corners / × / «حتى», folding picker, mini preview setting; 13: UI/UX audit (contrast of filled and green text, 44 px targets, text from 12 px, layouts measured again when a face loads); 12: video scripts (js/video-script.js: upload, paste, template for an AI, export), sticker numbers to fill and stickers with a line, the sticker pack as a ZIP (js/zip-store.js), «آيات» (a recitation) under own words, the floating mini preview; 11: sticker timing and effects, the high-resolution sticker pack, text moved by holding and dragging; 10: character stickers (js/video-stickers.js), 9: «خاطرة» tab (js/khatira.js), 8: in-app recorder + audio effects, 7: own recording («تسجيلي») + editable reciter name, 6: long video tab (js/video-maker-long.js), 5: user's own backgrounds, 4: mushaf font + QPC Hafs text, 3: Quran search sheet (2: multi-picture slideshow)
   window.VM = { khatiraLayout: (si, w, h) => { const tl = timeline, c = document.createElement('canvas').getContext('2d'); const L = kLayout(c, tl, si, w, h); return { size: L.size, rtl: L.rtl, pages: L.pages.map(pg => pg.map(ln => ln.length)) }; }, get own() { return own; }, khatiraWordAt, kText, get userFonts() { return userFonts.map(u => ({ id: u.id, name: u.name, known: !!u.has })); }, get timeline() { return timeline; }, showSection, get section() { return secNow; }, build: BUILD, state, renderFrame, buildTimeline, loadAyahAudio, exportVideo, get bgVideo() { return bgVideo; }, get loopJob() { return loopJob; }, importScript, currentScript, scriptTemplate, get stickers() { return stickers; }, undo, redo, newProject, openProject, saveProject, get translation() { return transData ? transData.id : null; }, ensureTrans, get slideVideos() { return [...slideVids].map(([id, v]) => ({ id, paused: v.paused, ready: v.readyState >= 2 })); }, get history() { histCommit(); return { started: histLast != null, undo: hist.length, redo: fut.length }; } };
   init();
 })();

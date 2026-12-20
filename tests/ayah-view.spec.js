@@ -74,6 +74,13 @@ const goldAt = (page, t) => page.evaluate(async t => {
 
 test('a reciter with word timings: every word exactly, from quran.com; line by line lights the word, word by word shows one', async ({ page }) => {
   const meta = await mockQuranCom(page);
+  // The final whole-ayah check uses EveryAyah instead of the word timing source.
+  // Keep both paths deterministic and independent of the external audio host.
+  await page.route(/everyayah\.com\/data\/.+\.mp3$/, route => route.fulfill({
+    contentType: 'audio/mpeg',
+    headers: { 'Access-Control-Allow-Origin': '*' },
+    body: fs.readFileSync(path.join(FIX, 'cbr.mp3')),
+  }));
   await open(page, { surah: 1, from: 2, to: 4, reciter: 'afasy', basmala: false, ayahView: 'line' });
   await sec(page, 'text');
   await expect(page.locator('#vmAyahView [data-av="line"]')).toHaveAttribute('aria-pressed', 'true');

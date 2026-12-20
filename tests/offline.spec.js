@@ -17,7 +17,7 @@ test('after the first visit the page opens with no connection', async ({ page, c
   await expect.poll(() => page.evaluate(async () => (await caches.keys()).length)).toBeGreaterThan(0);
   await expect.poll(() => page.evaluate(async () => {
     // the app's cache, whatever its version (sw.js VERSION), not the recitations' one
-    const name = (await caches.keys()).find(k => /^qvm-v\d+$/.test(k));
+    const name = (await caches.keys()).find(k => /^zad-video-maker-shell-v\d+$/.test(k));
     if (!name) return false;
     const c = await caches.open(name);
     return !!(await c.match('/data/quran.json')) && !!(await c.match('/js/video-maker-long.js'));
@@ -30,4 +30,38 @@ test('after the first visit the page opens with no connection', async ({ page, c
   await page.locator('#vmModeTabs [data-mode="long"]').click();
   await sec(page, 'look');
   await expect(page.locator('#vmTemplates .tpl-thumb')).toHaveCount(14);
+});
+
+test('Zad only cleans old standalone shells and keeps saved content and sibling caches', async ({ page }) => {
+  // Seed before the worker registers, including an ambiguous legacy shell.
+  await page.goto('/manifest.json');
+  await page.evaluate(async () => {
+    for (const name of ['zad-video-maker-shell-v1', 'qvm-v18', 'qvm-audio-v1',
+      'quran-offline-translations-v1', 'math-shell-v1', 'dcas-cpg-v5.1']) {
+      const cache = await caches.open(name);
+      await cache.put('/test-cache-marker', new Response(name));
+    }
+  });
+  await page.goto('/pages/video-maker.html');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  const deleted = await page.evaluate(async () => !(await caches.keys()).includes('zad-video-maker-shell-v1'));
+  expect(deleted).toBe(true);
+  const contents = await page.evaluate(async () => {
+    const names = ['qvm-v18', 'qvm-audio-v1', 'quran-offline-translations-v1', 'math-shell-v1', 'dcas-cpg-v5.1'];
+    return Promise.all(names.map(async name => {
+      const cache = await caches.open(name);
+      return (await cache.match('/test-cache-marker'))?.text();
+    }));
+  });
+  expect(contents).toEqual(['qvm-v18', 'qvm-audio-v1', 'quran-offline-translations-v1', 'math-shell-v1', 'dcas-cpg-v5.1']);
+});
+
+test('privacy is accessible from Settings without leaving the standalone app', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#vmSurahLabel')).not.toBeEmpty();
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://solimananas.github.io/Zad/pages/video-maker.html');
+  await page.locator('#vmSettingsBtn').click();
+  await page.locator('#vmPrivacy').click();
+  await expect(page).toHaveURL(/\/privacy\.html$/);
+  await expect(page.locator('#en-title')).toHaveText('Privacy policy for Zad Ayah Video Maker');
 });
